@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import Modal from "./modal";
 
 const Contact = (props) => {
   // console.log(props);
@@ -20,6 +21,7 @@ const Contact = (props) => {
 
   return (
     <div>
+      <Modal />
       <div
         className="ui raised very padded text container segment"
         style={{ marginTop: "80px" }}
