@@ -1,8 +1,9 @@
 import React, { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Modal from "./modal";
+// import Modal from "./modal";
+import { connect } from "react-redux";
 
-const Contact = (props) => {
+const Contact = ({ cards }) => {
   // console.log(props);
 
   // setTimeout(() => {
@@ -21,22 +22,22 @@ const Contact = (props) => {
 
   return (
     <div>
-      <Modal />
-      <div
-        className="ui raised very padded text container segment"
-        style={{ marginTop: "80px" }}
-      >
-        <Link to="/eren" className="ui header">
-          Eren
-        </Link>
-        <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique
-          voluptatibus, dolores repudiandae ipsam, dicta veniam animi modi esse,
-          optio odit maxime error deserunt mollitia earum quisquam ad explicabo
-          maiores magnam!
-        </p>
-      </div>
-      <div
+      {/* <Modal /> */}
+      {cards.map((card) => {
+        return (
+          <div
+            className="ui raised very padded text container segment"
+            style={{ marginTop: "80px" }}
+            key={card.id}
+          >
+            <Link to={`/${card.title}`} className="ui header">
+              {card.title}
+            </Link>
+            <p>{card.body}</p>
+          </div>
+        );
+      })}
+      {/* <div
         className="ui raised very padded text container segment"
         style={{ marginTop: "80px" }}
       >
@@ -49,9 +50,15 @@ const Contact = (props) => {
           optio odit maxime error deserunt mollitia earum quisquam ad explicabo
           maiores magnam!
         </p>
-      </div>
+      </div> */}
     </div>
   );
 };
 
-export default Contact;
+const mapStateToProps = (state) => {
+  return {
+    cards: state.cards,
+  };
+};
+
+export default connect(mapStateToProps)(Contact);
