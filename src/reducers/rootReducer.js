@@ -18,6 +18,7 @@ const initialState = {
       body: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique voluptatibus, dolores repudiandae ipsam, dicta veniam animi modi esse, optio odit maxime error deserunt mollitia earum quisquam ad explicabo maiores magnam!",
     },
   ],
+  users: [],
 };
 
 const rootReducer = (state = initialState, action) => {
@@ -29,6 +30,11 @@ const rootReducer = (state = initialState, action) => {
       return {
         ...state,
         cards: newCard,
+      };
+    case "FETCH_USERS":
+      return {
+        ...state,
+        users: action.payload,
       };
     default:
       return state;
